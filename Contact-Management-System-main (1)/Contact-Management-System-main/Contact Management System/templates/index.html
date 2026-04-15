@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div class="header-content">
+        <div>
+            <h1><i class="fas fa-users"></i> Contacts</h1>
+            <p class="subtitle">Manage your contacts efficiently</p>
+        </div>
+        <a href="{{ url_for('export_contacts') }}" class="btn btn-export" title="Export to CSV">
+            <i class="fas fa-download"></i> Export
+        </a>
+    </div>
+
+    <!-- Search Bar -->
+    <form method="GET" class="search-form">
+        <div class="search-container">
+            <input type="text" name="search" value="{{ search_query or '' }}" 
+                   placeholder="Search by name or phone..." class="search-input">
+            <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i>
+            </button>
+            {% if search_query %}
+                <a href="{{ url_for('index') }}" class="clear-search">
+                    <i class="fas fa-times"></i> Clear
+                </a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Contacts Table -->
+<div class="table-container">
+    {% if contacts %}
+        <div class="table-wrapper">
+            <table class="contacts-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contact in contacts %}
+                    <tr>
+                        <td class="name">{{ contact.name }}</td>
+                        <td>{{ contact.phone }}</td>
+                        <td>{{ contact.email or '-' }}</td>
+                        <td class="notes">{{ contact.notes[:50] }}{% if contact.notes|length > 50 %}...{% endif %}</td>
+                        <td class="actions">
+                            <a href="{{ url_for('edit_contact', id=contact.id) }}" class="btn btn-sm btn-edit" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <button class="btn btn-sm btn-delete" onclick="confirmDelete({{ contact.id }}, '{{ contact.name }}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if pagination and pagination.has_prev %}
+            <a href="{{ url_for('index', page=pagination.prev_num) }}" class="pagination-link prev">
+                <i class="fas fa-chevron-left"></i> Previous
+            </a>
+        {% endif %}
+
+        {% if pagination and pagination.has_next %}
+            <a href="{{ url_for('index', page=pagination.next_num) }}" class="pagination-link next">
+                Next <i class="fas fa-chevron-right"></i>
+            </a>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-slash"></i>
+            <h3>No contacts found</h3>
+            <p>{{ "Try adjusting your search" if search_query else "Add your first contact to get started" }}</p>
+            <a href="{{ url_for('add_contact') }}" class="btn btn-primary">Add First Contact</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+<!-- Add this before closing </div> in index.html content block -->
+<div class="stats-bar">
+    <span>Total Contacts: <strong>{{ contacts|length }}</strong></span>
+    <a href="{{ url_for('export_contacts') }}" class="btn-export">
+        📥 Export CSV ({{ contacts|length }})
+    </a>
+</div>

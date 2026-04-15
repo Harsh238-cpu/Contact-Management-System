@@ -1,0 +1,17 @@
+{% macro render_field(field, icon="") %}
+    <div class="input-group">
+        {% if icon %}
+            <div class="input-icon">
+                <i class="fas fa-{{ icon }}"></i>
+            </div>
+        {% endif %}
+        {{ field(class="form-input" + (" is-invalid" if field.errors else "")) }}
+        {% if field.errors %}
+            <div class="invalid-feedback">
+                {% for error in field.errors %}
+                    {{ error }}<br>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endmacro %}

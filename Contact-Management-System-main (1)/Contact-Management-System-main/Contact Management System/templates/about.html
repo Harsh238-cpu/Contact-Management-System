@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}About - Contact Manager Pro{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="about-hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">
+                🚀 Contact Manager <span class="gradient-text">Pro</span>
+            </h1>
+            <p class="hero-subtitle">
+                The most beautiful and powerful contact management system built with modern web technologies
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span>Responsive</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">⚡</span>
+                    <span>Lightning Fast</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">📱</span>
+                    <span>PWA Ready</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-cards">
+                <div class="card-float phone-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile</span>
+                </div>
+                <div class="card-float laptop-card">
+                    <i class="fas fa-laptop"></i>
+                    <span>Desktop</span>
+                </div>
+                <div class="card-float export-card">
+                    <i class="fas fa-file-csv"></i>
+                    <span>Export</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <h2 class="section-title">✨ Key Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>Smart Search</h3>
+            <p>Instant search across name, phone, and email with live filtering</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-file-export"></i>
+            </div>
+            <h3>CSV Export</h3>
+            <p>One-click export of all contacts with professional formatting</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Fully Responsive</h3>
+            <p>Perfect on desktop, tablet, and mobile devices</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <h3>SQLite Database</h3>
+            <p>Fast, lightweight, zero-configuration database</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-edit"></i>
+            </div>
+            <h3>Full CRUD</h3>
+            <p>Complete Create, Read, Update, Delete operations</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Blazing Fast</h3>
+            <p>Optimized for speed with modern Flask architecture</p>
+        </div>
+    </div>
+</section>
+
+<!-- Developer Section -->
+<section class="developer-section">
+    <div class="dev-container">
+        <div class="dev-image">
+            <div class="dev-avatar">
+                <i class="fas fa-user-tie"></i>
+                <span>Devender</span>
+            </div>
+        </div>
+        <div class="dev-content">
+            <h2 class="dev-title">👨‍💻 Meet the Creator</h2>
+            <div class="dev-card">
+                <h3>Devender</h3>
+                <p class="dev-role"><strong>Full Stack Developer</strong></p>
+                <div class="dev-meta">
+                    <span class="meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <strong>10 April 2026</strong>
+                    </span>
+                    <span class="meta-item">
+                        <i class="fas fa-code"></i>
+                        Flask + SQLite + HTML/CSS/JS
+                    </span>
+                    <span class="meta-item">
+                        <i class="fas fa-layer-group"></i>
+                        Glassmorphism UI
+                    </span>
+                </div>
+                <p class="dev-desc">
+                    Passionate developer creating beautiful and functional web applications. 
+                    This project showcases modern web development practices with a focus on 
+                    user experience and performance.
+                </p>
+                <div class="dev-tech">
+                    <span class="tech-tag">Flask</span>
+                    <span class="tech-tag">SQLAlchemy</span>
+                    <span class="tech-tag">Jinja2</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="tech-section">
+    <h2 class="section-title">🛠️ Technology Stack</h2>
+    <div class="tech-grid">
+        <div class="tech-item">
+            <i class="fab fa-python"></i>
+            <span>Python</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-flask"></i>
+            <span>Flask</span>
+        </div>
+        <div class="tech-item">
+            <i class="fas fa-database"></i>
+            <span>SQLite</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-html5"></i>
+            <span>HTML5</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-css3-alt"></i>
+            <span>CSS3</span>
+        </div>
+        <div class="tech-item">
+            <i class="fab fa-js-square"></i>
+            <span>JavaScript</span>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Ready to manage your contacts?</h2>
+        <p>Experience the future of contact management</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('index') }}" class="btn-primary large">👥 View Contacts</a>
+            <a href="{{ url_for('add_contact') }}" class="btn-secondary large">➕ Add First Contact</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

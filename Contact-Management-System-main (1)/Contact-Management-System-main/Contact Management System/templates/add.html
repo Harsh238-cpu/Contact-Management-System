@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "macros/form_macros.html" import render_field %}
+
+{% block title %}Add Contact - Contact Manager{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-container">
+        <div class="form-header">
+            <h1><i class="fas fa-user-plus"></i> Add New Contact</h1>
+        </div>
+        
+        <form method="POST" class="contact-form">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                {{ render_field(form.name, icon="user") }}
+            </div>
+            
+            <div class="form-group">
+                {{ render_field(form.phone, icon="phone") }}
+            </div>
+            
+            <div class="form-group">
+                {{ render_field(form.email, icon="envelope") }}
+            </div>
+            
+            <div class="form-group">
+                {{ render_field(form.notes, icon="sticky-note") }}
+            </div>
+            
+            <div class="form-actions">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
